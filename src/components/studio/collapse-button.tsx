@@ -6,7 +6,7 @@ export function CollapseButton({ panel }: { panel: SideId }) {
   return (
     <button
       type="button"
-      className="grid size-11 shrink-0 place-items-center text-muted"
+      className="grid size-9 shrink-0 place-items-center text-muted hover:bg-raised hover:text-fg"
       aria-label={`Collapse ${panel === "explorer" ? "Explorer" : "Properties"}`}
       onClick={() => togglePanel(panel)}
     >

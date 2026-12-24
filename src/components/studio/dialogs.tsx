@@ -5,33 +5,10 @@ import { cn } from "@/lib/cn";
 import { STAGES } from "@/lib/studio/stages";
 import { cleanProjectName, useStudio } from "@/lib/studio/store";
 
-export type StudioDialogKind = "new" | "rename" | "play" | "save" | "publish" | "about";
-
-const LATER = {
-  play: {
-    title: "Playtest is not built yet",
-    body: "Play will open a separate preview with physics and a character, then return here without losing the place. It is not one of the numbered steps yet. Nothing is simulated from this button.",
-    log: "Playtest requested. It is not built yet.",
-  },
-  save: {
-    title: "Saving is not built yet",
-    body: "Saving, opening and autosave are step 9. The project name and which panels are open stay on this device as shell preferences only. That is not a place file.",
-    log: "Save requested. Project saving is step 9.",
-  },
-  publish: {
-    title: "Publishing is not built yet",
-    body: "Step 10 will upload a place file to Roblox through Open Cloud. This button does not contact Roblox and does not upload anything.",
-    log: "Publish requested. Open Cloud upload is step 10.",
-  },
-} as const;
-
-export function noteUnavailable(kind: keyof typeof LATER) {
-  useStudio.getState().log(LATER[kind].log, "stage");
-}
+export type StudioDialogKind = "new" | "rename" | "about";
 
 export function StudioDialog({
   kind,
-  onKind,
   onClose,
 }: {
   kind: StudioDialogKind | null;
@@ -62,15 +39,12 @@ export function StudioDialog({
   }
 
   const naming = kind === "new" || kind === "rename";
-  const later = kind === "play" || kind === "save" || kind === "publish" ? LATER[kind] : null;
   const title =
     kind === "new"
       ? "New project"
       : kind === "rename"
         ? "Rename project"
-        : kind === "about"
-          ? "Forge Studio"
-          : (later?.title ?? "Forge Studio");
+        : "Forge Studio";
 
   return (
     <Dialog.Root
@@ -85,7 +59,7 @@ export function StudioDialog({
           <div className="flex items-start justify-between gap-3">
             <Dialog.Title className="text-lg font-semibold text-balance text-fg">{title}</Dialog.Title>
             <Dialog.Close
-              className="grid size-11 shrink-0 place-items-center rounded-md text-muted hover:bg-raised hover:text-fg"
+              className="grid size-10 shrink-0 place-items-center rounded-md text-muted hover:bg-raised hover:text-fg"
               aria-label="Close"
             >
               <X className="size-4" aria-hidden="true" />
@@ -102,8 +76,8 @@ export function StudioDialog({
             >
               <Dialog.Description className="text-sm text-pretty text-muted">
                 {kind === "new"
-                  ? "Starts a shell session and selects Workspace. This does not write a place file."
-                  : "Changes the name shown in the shell. This does not rename a place file."}
+                  ? "Starts a fresh baseplate with a SpawnPad saved locally on this device."
+                  : "Updates the project name shown in the toolbar and exported JSON file."}
               </Dialog.Description>
               <label className="mt-4 block text-sm text-muted" htmlFor="project-name">
                 Project name
@@ -131,36 +105,18 @@ export function StudioDialog({
             </form>
           ) : null}
 
-          {later ? (
-            <>
-              <Dialog.Description className="mt-3 text-sm text-pretty text-muted">{later.body}</Dialog.Description>
-              <div className="mt-5 flex flex-wrap justify-end gap-2">
-                <button
-                  type="button"
-                  className="h-11 rounded-md bg-raised px-4 text-sm font-medium text-fg"
-                  onClick={() => onKind("about")}
-                >
-                  See all stages
-                </button>
-                <Dialog.Close className="h-11 rounded-md bg-accent px-4 text-sm font-medium text-accent-fg">
-                  Close
-                </Dialog.Close>
-              </div>
-            </>
-          ) : null}
-
           {kind === "about" ? (
             <>
               <Dialog.Description className="mt-3 text-sm text-pretty text-muted">
-                Unofficial mobile place editor. Not affiliated with Roblox. Steps 1 and 2 are built. It runs in the
-                browser, is not yet an APK, and does not run Luau.
+                Unofficial mobile 3D place editor built for landscape phones and tablets. Works offline locally
+                without Roblox login. Not affiliated with Roblox.
               </Dialog.Description>
               <ol className="mt-4 flex flex-col gap-3">
                 {STAGES.map((stage) => (
                   <li key={stage.id} className="flex gap-3">
                     <span
                       className={cn(
-                        "w-6 shrink-0 text-sm tabular-nums",
+                        "w-6 shrink-0 font-mono text-xs tabular-nums pt-0.5",
                         stage.live ? "text-accent-text" : "text-faint",
                       )}
                     >
@@ -171,7 +127,7 @@ export function StudioDialog({
                         {stage.title}
                         {stage.live ? <span className="ml-2 text-xs font-medium text-accent-text">Live</span> : null}
                       </span>
-                      <span className="block text-sm text-pretty text-muted">{stage.detail}</span>
+                      <span className="block text-xs text-pretty text-muted">{stage.detail}</span>
                     </span>
                   </li>
                 ))}

@@ -38,13 +38,13 @@ export function BottomPanel() {
           onStep={(step) => resize("output", size - step)}
         />
       ) : null}
-      <div className="flex h-10 shrink-0 items-center bg-surface">
+      <div className="flex h-9 shrink-0 items-center bg-surface">
         {TABS.map((item) => (
           <button
             key={item.id}
             type="button"
             aria-pressed={open && tab === item.id}
-            className={cn("h-10 px-4 text-sm font-medium", open && tab === item.id ? "text-accent-text" : "text-muted")}
+            className={cn("h-9 px-3.5 text-xs font-medium", open && tab === item.id ? "text-accent-text" : "text-muted hover:text-fg")}
             onClick={() => openTab(item.id)}
           >
             {item.label}
@@ -52,13 +52,13 @@ export function BottomPanel() {
         ))}
         <div className="ml-auto flex">
           {open && tab === "output" ? (
-            <button type="button" className="grid size-10 place-items-center text-muted" aria-label="Clear output" onClick={clearLogs}>
-              <Trash2 className="size-4" aria-hidden="true" />
+            <button type="button" className="grid size-9 place-items-center text-muted hover:text-fg" aria-label="Clear output" onClick={clearLogs}>
+              <Trash2 className="size-3.5" aria-hidden="true" />
             </button>
           ) : null}
           <button
             type="button"
-            className="grid size-10 place-items-center text-muted"
+            className="grid size-9 place-items-center text-muted hover:text-fg"
             aria-label={open ? "Collapse bottom panel" : "Expand bottom panel"}
             onClick={() => togglePanel("output")}
           >
@@ -71,7 +71,7 @@ export function BottomPanel() {
           {tab === "output" ? (
             <Output />
           ) : (
-            <p className="p-3 text-sm text-muted">The Luau script editor is step 8 and is not built yet.</p>
+            <p className="p-3 text-xs text-muted">Luau script editing is planned for a future update.</p>
           )}
         </div>
       ) : null}

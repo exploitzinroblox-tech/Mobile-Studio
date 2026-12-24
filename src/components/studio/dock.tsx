@@ -16,10 +16,10 @@ export function SideDock({ side, label, children }: { side: SideId; label: strin
       <button
         type="button"
         aria-label={`Show ${label}`}
-        className={`flex w-11 shrink-0 items-start justify-center bg-surface pt-3 text-faint ${left ? "border-r" : "border-l"} border-line`}
+        className={`flex w-9 shrink-0 items-start justify-center bg-surface pt-2.5 text-faint hover:bg-raised hover:text-fg ${left ? "border-r" : "border-l"} border-line`}
         onClick={() => togglePanel(side)}
       >
-        <Icon className="size-5" aria-hidden="true" />
+        <Icon className="size-4" aria-hidden="true" />
       </button>
     );
   }
@@ -39,7 +39,7 @@ export function SideDock({ side, label, children }: { side: SideId; label: strin
   return (
     <>
       {left ? null : handle}
-      <aside className="min-w-40 shrink-0 overflow-hidden" style={{ width: `${size}%` }} aria-label={label}>
+      <aside className="min-w-36 shrink-0 overflow-hidden" style={{ width: `${size}%` }} aria-label={label}>
         {children}
       </aside>
       {left ? handle : null}

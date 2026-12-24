@@ -12,21 +12,21 @@ export const SERVICES: ServiceDef[] = [
     name: "Workspace",
     className: "Workspace",
     parentId: null,
-    summary: "The 3D world. Parts and models will be created under here in a later stage.",
+    summary: "The live 3D world containing the baseplate, grid, and all editable objects.",
   },
   {
     id: "camera",
     name: "Camera",
     className: "Camera",
     parentId: "workspace",
-    summary: "Default camera service. Orbit controls are not wired up yet.",
+    summary: "Touch orbit camera: one-finger drag to rotate, two-finger pinch to zoom, two-finger drag to pan.",
   },
   {
     id: "terrain",
     name: "Terrain",
     className: "Terrain",
     parentId: "workspace",
-    summary: "Voxel terrain service. Terrain sculpting is not in this stage.",
+    summary: "Voxel terrain service. Terrain sculpting is not included yet.",
   },
   {
     id: "players",
@@ -40,7 +40,7 @@ export const SERVICES: ServiceDef[] = [
     name: "Lighting",
     className: "Lighting",
     parentId: null,
-    summary: "Clock time, ambient light, and atmosphere for the place.",
+    summary: "Adjust ClockTime to rotate the sun, shift sky tone, and preview shadows across the place.",
   },
   {
     id: "replicated-storage",
