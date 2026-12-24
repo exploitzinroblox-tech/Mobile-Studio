@@ -43,7 +43,8 @@ const LIMITS: Record<PanelId, [number, number]> = {
   properties: [16, 38],
   output: [22, 55],
 };
-const INITIAL_SIZES: Sizes = { explorer: 20, properties: 23, output: 36 };
+// Keep the viewport wider on landscape phones while leaving both side panels usable.
+const INITIAL_SIZES: Sizes = { explorer: 16, properties: 18, output: 36 };
 
 function clampSize(panel: PanelId, value: number): number {
   const [min, max] = LIMITS[panel];

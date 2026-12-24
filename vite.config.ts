@@ -169,7 +169,9 @@ export default defineConfig(({ command, isPreview }) => ({
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "node-server",
+            // Let Nitro detect Vercel and build Vercel Functions there.
+            // Keep the standalone Node server preset for non-Vercel builds.
+            ...(process.env.VERCEL ? {} : { preset: "node-server" }),
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.

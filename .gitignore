@@ -1,1 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+.output/
 .vercel/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local tooling
+*.log
+.DS_Store
