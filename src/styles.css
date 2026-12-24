@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --color-bg: #101217;
+  --color-surface: #181b22;
+  --color-raised: #222733;
+  --color-overlay: #2a3140;
+  --color-line: #343c4c;
+  --color-fg: #e8ecf4;
+  --color-muted: #a3acbe;
+  --color-faint: #7e8798;
+  --color-accent: #4c94ff;
+  --color-accent-text: #b7d4ff;
+  --color-accent-fg: #07111f;
+  --color-scrim: rgb(5 7 12 / 0.72);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px rgb(0 0 0 / 0.45);
+  --radius-studio: 0.5rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.viewport-scene {
+  background:
+    radial-gradient(
+      90% 55% at 50% 100%,
+      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 46%, var(--color-surface) 100%);
+}
+
+.viewport-floor {
+  position: absolute;
+  right: -10%;
+  bottom: -8%;
+  left: -10%;
+  height: 58%;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-accent) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  transform: perspective(28rem) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 88%);
+}
+
+.studio-dialog {
+  max-height: calc(100dvh - 2rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport-floor {
+    transform: none;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 42%;
+  }
+}
+
+.rotate-gate {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 900px) {
+  .rotate-gate {
+    display: flex;
+  }
+}
+
+.safe-area {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
